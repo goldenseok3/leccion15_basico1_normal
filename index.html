@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lección 15: Porcentajes - Colegio Escolaris</title>
+    <style>
+        /* 1. CONFIGURACIÓN DE IDENTIDAD VISUAL ESCOLARIS */
+        :root {
+            --naranja: #db6015;
+            --amarillo: #f7be00;
+            --azul-oscuro: #244b5a;
+            --rojo-ladrillo: #993921;
+            --azul-claro: #f0f8ff;
+            --blanco: #ffffff;
+            --fuente: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body, html {
+            height: 100%;
+            font-family: var(--fuente);
+            background-color: var(--azul-claro);
+            overflow: hidden; /* Evita scroll doble en Canvas */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* 2. CONTENEDOR PRINCIPAL (ESTILO PRESENTACIÓN) */
+        #presentacion-container {
+            width: 100%;
+            height: 100%;
+            max-width: 1024px; /* Proporción ideal para tablets/PC */
+            max-height: 768px;
+            background-color: var(--blanco);
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border: 2px solid var(--azul-oscuro);
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* 3. NAVEGACIÓN POR FLECHAS */
+        .flecha {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 3rem;
+            color: var(--naranja);
+            cursor: pointer;
+            z-index: 100;
+            user-select: none;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .flecha:hover {
+            color: var(--amarillo);
+            background: var(--azul-oscuro);
+        }
+
+        .flecha-izq { left: 15px; }
+        .flecha-der { right: 15px; }
+
+        .flecha.oculta { visibility: hidden; }
+
+        /* 4. ESTILO DE DIAPOSITIVAS */
+        .slide {
+            display: none;
+            width: 100%;
+            height: 100%;
+            padding: 60px 80px; /* Margen para evitar que el texto pegue a los bordes */
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .slide.activa { display: flex; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        h1 { color: var(--azul-oscuro); font-size: 2.2rem; margin-bottom: 20px; text-transform: uppercase; }
+        h2 { color: var(--rojo-ladrillo); font-size: 1.8rem; margin-bottom: 15px; }
+        p { color: #333; font-size: 1.2rem; line-height: 1.6; margin-bottom: 15px; max-width: 800px; }
+
+        /* 5. ELEMENTOS GRÁFICOS Y ACTIVIDADES */
+        .ilustracion {
+            width: 100%;
+            max-width: 300px;
+            margin: 20px 0;
+            border-radius: 15px;
+        }
+
+        .caja-resaltada {
+            background-color: var(--azul-claro);
+            border-left: 8px solid var(--amarillo);
+            padding: 20px;
+            margin: 15px 0;
+            text-align: left;
+            width: 100%;
+        }
+
+        .btn-interactivo {
+            background-color: var(--azul-oscuro);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            margin: 10px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn-interactivo:hover { background-color: var(--naranja); }
+
+        .feedback {
+            display: none;
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+
+        .correcto { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .incorrecto { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+
+        /* Iconos simples con CSS */
+        .icono-exito { font-size: 4rem; color: var(--amarillo); margin-bottom: 20px; }
+
+        /* 6. RESPONSIVIDAD (MÓVIL) */
+        @media (max-width: 600px) {
+            .slide { padding: 40px 50px; }
+            h1 { font-size: 1.5rem; }
+            h2 { font-size: 1.3rem; }
+            p { font-size: 1rem; }
+            .flecha { font-size: 2rem; width: 40px; height: 40px; }
+            .btn-interactivo { width: 100%; padding: 10px; font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="presentacion-container">
+        <div class="flecha flecha-izq oculta" id="btn-ant" onclick="cambiarSlide(-1)">&#10094;</div>
+        <div class="flecha flecha-der" id="btn-sig" onclick="cambiarSlide(1)">&#10095;</div>
+
+        <div class="slide activa" id="slide-1">
+            <p style="color: var(--naranja); font-weight: bold; margin-bottom: 0;">Matemáticas | Básico 1</p>
+            <h1>Porcentajes: El Secreto de las Rebajas</h1>
+            <div style="font-size: 5rem;">🏷️</div>
+            <p>Lección 15</p>
+            <h2 style="color: var(--azul-oscuro)">¡Aprender matemáticas puede ser divertido!</h2>
+        </div>
+
+        <div class="slide" id="slide-2">
+            <h2>Objetivos de Aprendizaje</h2>
+            <ul style="text-align: left; display: inline-block;">
+                <li><p>✅ <strong>Identificar</strong> qué es un porcentaje en la vida real.</p></li>
+                <li><p>✅ <strong>Calcular</strong> descuentos y rebajas de forma rápida.</p></li>
+                <li><p>✅ <strong>Resolver</strong> problemas sencillos de interés simple.</p></li>
+            </ul>
+        </div>
+
+        <div class="slide" id="slide-3">
+            <h2>¿Lo has visto antes?</h2>
+            <p>Imagina que vas a una tienda y ves un cartel que dice: <strong>"Todo con el 50% de descuento"</strong>.</p>
+            <div style="font-size: 4rem;">🏬</div>
+            <p>¿Sabes cuánto dinero te estarías ahorrando en ese momento?</p>
+            <p><em>Los porcentajes están en todas partes: en las notas, en las baterías del celular y en las compras.</em></p>
+        </div>
+
+        <div class="slide" id="slide-4">
+            <h2>Palabras Clave</h2>
+            <div class="caja-resaltada">
+                <strong>1. Porcentaje (%):</strong> Es una forma de expresar un número como una fracción de 100.
+            </div>
+            <div class="caja-resaltada">
+                <strong>2. Descuento:</strong> Cantidad que se resta al precio original de un producto.
+            </div>
+            <div class="caja-resaltada">
+                <strong>3. Interés:</strong> Un cargo adicional que se suma cuando pedimos dinero prestado o compramos a plazos.
+            </div>
+        </div>
+
+        <div class="slide" id="slide-5">
+            <h2>El Concepto: "Por cada 100"</h2>
+            <p>La palabra <strong>Porcentaje</strong> significa literalmente "por cada cien".</p>
+            <div style="display: flex; gap: 10px; margin: 20px;">
+                <div style="display: grid; grid-template-columns: repeat(5, 20px); gap: 2px;">
+                    <div style="width:20px; height:20px; background:var(--naranja)"></div>
+                    <div style="width:20px; height:20px; background:var(--naranja)"></div>
+                    <div style="width:20px; height:20px; background:#ccc"></div>
+                    <div style="width:20px; height:20px; background:#ccc"></div>
+                    <div style="width:20px; height:20px; background:#ccc"></div>
+                </div>
+            </div>
+            <p>Si tenemos 100 bloques y pintamos 20 de naranja, tenemos el <strong>20%</strong>.</p>
+            <p><strong>Fórmula rápida:</strong> (Cantidad × Porcentaje) ÷ 100</p>
+        </div>
+
+        <div class="slide" id="slide-6">
+            <h2>Explora el Descuento</h2>
+            <p>Haz clic para ver cómo se forma una rebaja:</p>
+            <div style="background: #eee; padding: 20px; border-radius: 10px; width: 100%;">
+                <p id="texto-explora">Precio Original: <strong>Q100.00</strong></p>
+                <button class="btn-interactivo" onclick="explorar(1)">Aplicar 25% de Rebaja</button>
+                <p id="resultado-explora" style="color: var(--rojo-ladrillo); font-weight: bold;"></p>
+            </div>
+        </div>
+
+        <div class="slide" id="slide-7">
+            <h2>¿Cuánto es el 10% de Q500.00?</h2>
+            <button class="btn-interactivo" onclick="feedback(true, 'f1')">Q50.00</button>
+            <button class="btn-interactivo" onclick="feedback(false, 'f1')">Q10.00</button>
+            <button class="btn-interactivo" onclick="feedback(false, 'f1')">Q5.00</button>
+            <div id="f1" class="feedback"></div>
+        </div>
+
+        <div class="slide" id="slide-8">
+            <h2>Juego: El Comprador Inteligente</h2>
+            <p>Tienes Q200.00. ¿Qué opción te conviene más para ahorrar dinero?</p>
+            <button class="btn-interactivo" onclick="feedback(false, 'f2')">A: Pagar precio total con 5% de recargo</button>
+            <button class="btn-interactivo" onclick="feedback(true, 'f2')">B: Pagar con un 20% de descuento</button>
+            <div id="f2" class="feedback"></div>
+        </div>
+
+        <div class="slide" id="slide-9">
+            <h2>Situación Cotidiana</h2>
+            <p>Tu videojuego favorito cuesta Q400.00, pero hoy tiene el 15% de descuento.</p>
+            <div class="caja-resaltada">
+                ¿Cuánto dinero te ahorrarás? <br>
+                <em>Pista: Multiplica 400 x 15 y divide entre 100.</em>
+            </div>
+            <button class="btn-interactivo" onclick="alert('Te ahorrarías Q60.00. ¡Eso es mucho para un helado después de jugar!')">Ver Respuesta</button>
+        </div>
+
+        <div class="slide" id="slide-10">
+            <h2>Repaso Rápido</h2>
+            <p>1. El 50% es siempre la <strong>mitad</strong>.</p>
+            <p>2. El 25% es la <strong>cuarta parte</strong>.</p>
+            <p>3. El 100% es el <strong>total</strong>.</p>
+            <p>¡Si aprendes estos tres, calcularás todo en segundos!</p>
+        </div>
+
+        <div class="slide" id="slide-11">
+            <h2>Reflexiona sobre tu aprendizaje</h2>
+            <div style="font-size: 3rem;">🧠</div>
+            <p>¿Qué fue lo más fácil de entender hoy?</p>
+            <p>¿En qué parte de tu casa crees que podrías encontrar porcentajes hoy mismo?</p>
+        </div>
+
+        <div class="slide" id="slide-12">
+            <div class="icono-exito">⭐</div>
+            <h1>¡Excelente Trabajo!</h1>
+            <p>Has completado la lección de Porcentajes.</p>
+            <p>Ahora estás listo para ser un experto en finanzas y compras inteligentes.</p>
+            <button class="btn-interactivo" onclick="irAlInicio()">Reiniciar Guía</button>
+        </div>
+
+    </div>
+
+    <script>
+        let slideActual = 1;
+        const totalSlides = 12;
+
+        function cambiarSlide(direccion) {
+            // Ocultar actual
+            document.getElementById(`slide-${slideActual}`).classList.remove('activa');
+            
+            // Calcular nueva
+            slideActual += direccion;
+            if (slideActual < 1) slideActual = 1;
+            if (slideActual > totalSlides) slideActual = totalSlides;
+
+            // Mostrar nueva
+            document.getElementById(`slide-${slideActual}`).classList.add('activa');
+
+            // Controlar flechas
+            document.getElementById('btn-ant').classList.toggle('oculta', slideActual === 1);
+            document.getElementById('btn-sig').classList.toggle('oculta', slideActual === totalSlides);
+
+            // Limpiar feedbacks al cambiar de slide
+            document.querySelectorAll('.feedback').forEach(f => {
+                f.style.display = 'none';
+            });
+        }
+
+        function feedback(esCorrecto, idElemento) {
+            const elemento = document.getElementById(idElemento);
+            elemento.style.display = 'block';
+            if (esCorrecto) {
+                elemento.className = 'feedback correcto';
+                elemento.innerHTML = '¡Excelente! Respuesta correcta. 🎯';
+            } else {
+                elemento.className = 'feedback incorrecto';
+                elemento.innerHTML = '¡Inténtalo de nuevo! Recuerda revisar bien la operación. 🔄';
+            }
+        }
+
+        function explorar(modo) {
+            const res = document.getElementById('resultado-explora');
+            if (modo === 1) {
+                res.innerHTML = "¡Descuento aplicado! Ahora solo pagarías Q75.00. Te ahorraste Q25.00.";
+            }
+        }
+
+        function irAlInicio() {
+            document.getElementById(`slide-${slideActual}`).classList.remove('activa');
+            slideActual = 1;
+            document.getElementById(`slide-1`).classList.add('activa');
+            document.getElementById('btn-ant').classList.add('oculta');
+            document.getElementById('btn-sig').classList.remove('oculta');
+        }
+    </script>
+</body>
+</html>
